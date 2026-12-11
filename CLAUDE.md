@@ -134,8 +134,10 @@ which runs `glkvm` — GL.iNet's fork of PiKVM's `kvmd`.
 - Video tests need `aioice`/`pyOpenSSL`/`cryptography` in `requirements-dev.txt`.
   hassfest rejects HA-core deps (e.g. `pyOpenSSL`) in `manifest.json` requirements.
 - Python 3.14 (HA 2026.11 needs >=3.14.2); `.python-version` pins it.
-- pyotp >=2.12 raises `ValueError` for TOTP secrets under 112 bits — test
-  secrets must be 32 base32 chars (real Comet secrets are). A bad secret is
+- pyotp 2.12.0–2.12.4 raise `ValueError` for TOTP secrets under 112 bits;
+  2.12.5+ only emits `InsecureSecretWarning`. Valid test secrets must be 32
+  base32 chars (real Comet secrets are); invalid-secret tests use malformed
+  base32 (`"!!notbase32!!"`), which raises on every version. A bad secret is
   `invalid_totp` in the config flow and `CometAuthError` (→ reauth, no POST)
   in `api.py`.
 - `CometApiError.status` (HTTP status; `200` for an `ok:false` envelope;

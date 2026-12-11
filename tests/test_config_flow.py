@@ -139,7 +139,7 @@ async def test_user_step_defaults_username_and_verify_ssl(fake_client):
 
 async def test_user_step_invalid_totp_secret(fake_client):
     flow = config_flow.CometConfigFlow()
-    result = await flow.async_step_user(_user_input(**{"totp_secret": "JBSWY3DPEHPK3PXP"}))
+    result = await flow.async_step_user(_user_input(**{"totp_secret": "!!notbase32!!"}))
     assert result["errors"]["base"] == "invalid_totp"
     assert len(fake_client.instances) == 0
 
